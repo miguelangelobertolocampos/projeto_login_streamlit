@@ -1,9 +1,9 @@
 import streamlit as st
 import time
+from components.modal_editar import modal_editar
 from controllers.load_usuarios import load_usuarios
 from components.cadastro import cadastrar_aluno
 from components.show_alunos import show_alunos
-
 
 st.set_page_config("Sistema de Cadastro", layout="wide")
 
@@ -18,8 +18,9 @@ if "email" not in st.session_state:
 if "nome" not in st.session_state:
   st.session_state.nome = None
 
-st.write(st.session_state)
-
+if st.session_state.modal_editar:
+  get_id_aluno = st.session_state.id_aluno
+  modal_editar(get_id_aluno)
 
 def login():
   usuarios = load_usuarios()
@@ -34,7 +35,7 @@ def login():
         st.session_state.email = user["email"]
         st.session_state.nome = user["nome"]
         st.success("Login efetuado com sucesso!")
-        time.sleep(3)
+        time.sleep(1)
         st.rerun()
     else:
       st.error("Email e senha invalidos!")
@@ -43,7 +44,7 @@ def logout():
   if st.button("Logout"):
     st.session_state.clear()
     st.success("Finalizando o Sistema!")
-    time.sleep(3)
+    time.sleep(1)
     st.rerun()
 
 

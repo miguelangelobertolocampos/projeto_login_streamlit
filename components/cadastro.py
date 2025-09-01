@@ -76,7 +76,7 @@ def cadastrar_aluno():
     
     alunos = load_alunos()
     
-    id_aluno = (max([aluno["id_aluno"] for aluno in alunos]) + 1) if alunos else 1
+    id_aluno = (alunos[-1]["id_aluno"] + 1) if alunos else 1
 
     data_aluno = {
       "id_aluno": id_aluno,
