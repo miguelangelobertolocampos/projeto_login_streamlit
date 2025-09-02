@@ -72,4 +72,3 @@ if st.session_state.email:
 else:
   login()
 
-st.write(st.session_state)

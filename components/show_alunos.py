@@ -42,24 +42,26 @@ def show_alunos():
     with tabs[1]:
         st.subheader("Pesquisar alunos")
 
-        pesquisar_aluno = st.text_input("Pesquisar aluno", placeholder="Pesquisar aluno")
-
-        colunas_pesquisar = st.columns(2)
-
-        with colunas_pesquisar[0]:
-            btn_pesquisar = st.button("Pesquisar", use_container_width=True)
-
-        with colunas_pesquisar[1]:
-            btn_limpar = st.button("Limpar pesquisa", use_container_width=True)
-        
-        if btn_pesquisar:
-            if not pesquisar_aluno:
-                return st.warning("""Campo pesquisa está vazio!
-                                  Preencha um nome ou email """)
+        with st.form ("form_pesquisar", clear_on_submit=True):
             
-        result_pesquisa = pesquisar(pesquisar_aluno)
+            pesquisar_aluno = st.text_input("Pesquisar aluno", placeholder="Pesquisar aluno")
+            
+            colunas_pesquisar = st.columns(2)
 
-        st.write(result_pesquisa)
+            with colunas_pesquisar[0]:
+                btn_pesquisar = st.form_submit_button("Pesquisar", use_container_width=True)
 
-        if btn_limpar:
-            st.rerun
+            with colunas_pesquisar[1]:
+                btn_limpar = st.form_submit_button("Limpar pesquisa", use_container_width=True)
+            
+            if btn_pesquisar:
+                if not pesquisar_aluno:
+                    return st.warning("""Campo pesquisa está vazio!
+                                    Preencha um nome ou email """)
+                
+                result_pesquisa = pesquisar(pesquisar_aluno)
+
+                st.write(result_pesquisa)
+
+            if btn_limpar:
+                st.rerun()
