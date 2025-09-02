@@ -83,15 +83,15 @@ def modal_editar(id_aluno):
       return st.warning("Campo telefone não pode estar vazio.")
 
     if result_by_email:
-      if result_by_id["email_aluno"] == email_aluno:
+      if result_by_email and result_by_id["email_aluno"] == email_aluno:
         email_aluno = result_by_email["email_aluno"]
-    else:
-      return st.error("O email já está cadastrado com outro aluno")
+      elif result_by_email:
+        return st.error("O email já está cadastrado com outro aluno")
     
     if result_by_cpf:
-      if result_by_id["cpf_aluno"] == cpf_aluno:
+      if result_by_cpf and result_by_id["cpf_aluno"] == cpf_aluno:
         cpf_aluno = result_by_cpf["cpf_aluno"]
-    else:
+    elif result_by_cpf:
       return st.error("O CPF já está cadastrado com outro aluno")
 
     data_aluno = {

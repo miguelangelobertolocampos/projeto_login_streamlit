@@ -14,13 +14,5 @@
         "cpf_aluno": "45432345434",
         "dataNasc_aluno": "2025-08-19",
         "telefone_aluno": "34565423456"
-    },
-    {
-        "id_aluno": 3,
-        "nome_aluno": "cicla",
-        "email_aluno": "asdfdsdf@qdquuwd.com",
-        "cpf_aluno": "23454323454",
-        "dataNasc_aluno": "2025-08-26",
-        "telefone_aluno": "12343234543"
     }
 ]

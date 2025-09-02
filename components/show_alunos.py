@@ -3,6 +3,7 @@ from controllers.alunos_controllers import load_alunos
 from utils.cpf_utils import cpf_utils
 from components.modal_visualizar import visualizar_aluno
 from components.modal_deletar import modal_deletar
+from controllers.pesquisar_controllers import pesquisar
 
 def show_alunos():
     st.subheader("Lista de Alunos Cadastrados")
@@ -30,10 +31,35 @@ def show_alunos():
 
             colunas_aluno[0].write(aluno["nome_aluno"])
             colunas_aluno[1].write(aluno["email_aluno"])
-            colunas_aluno[2].write(cpf_utils)
+            colunas_aluno[2].write(cpf_formatado)
 
             if colunas_aluno[3].button("Visualizar", key=f"view_{aluno["id_aluno"]}", use_container_width=True):
                 visualizar_aluno(aluno) 
 
             if colunas_aluno[4].button("Deletar", key=f"deletar_{aluno["id_aluno"]}", use_container_width=True):
-                modal_deletar(aluno["id_aluno"])
+                modal_deletar(aluno["id_aluno"], aluno["nome_aluno"])
+
+    with tabs[1]:
+        st.subheader("Pesquisar alunos")
+
+        pesquisar_aluno = st.text_input("Pesquisar aluno", placeholder="Pesquisar aluno")
+
+        colunas_pesquisar = st.columns(2)
+
+        with colunas_pesquisar[0]:
+            btn_pesquisar = st.button("Pesquisar", use_container_width=True)
+
+        with colunas_pesquisar[1]:
+            btn_limpar = st.button("Limpar pesquisa", use_container_width=True)
+        
+        if btn_pesquisar:
+            if not pesquisar_aluno:
+                return st.warning("""Campo pesquisa está vazio!
+                                  Preencha um nome ou email """)
+            
+        result_pesquisa = pesquisar(pesquisar_aluno)
+
+        st.write(result_pesquisa)
+
+        if btn_limpar:
+            st.rerun
