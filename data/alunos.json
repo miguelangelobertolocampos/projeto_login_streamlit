@@ -1,18 +1,18 @@
 [
     {
-        "id_aluno": 1,
-        "nome_aluno": "Miguel",
-        "email_aluno": "miguela@email.com",
-        "cpf_aluno": "12345678987",
-        "dataNasc_aluno": "2025-08-13",
-        "telefone_aluno": "11234565432"
+        "id_aluno": 2,
+        "nome_aluno": "Luan",
+        "email_aluno": "luanpereira@gmail.com",
+        "cpf_aluno": "23432234543",
+        "dataNasc_aluno": "2008-08-05",
+        "telefone_aluno": "11997876545"
     },
     {
-        "id_aluno": 2,
-        "nome_aluno": "luan",
-        "email_aluno": "asdfasdfg@giam.com",
-        "cpf_aluno": "45432345434",
-        "dataNasc_aluno": "2025-08-19",
-        "telefone_aluno": "34565423456"
+        "id_aluno": 3,
+        "nome_aluno": "Miguel",
+        "email_aluno": "miguela@email.com",
+        "cpf_aluno": "65456787432",
+        "dataNasc_aluno": "2009-03-05",
+        "telefone_aluno": "11989876543"
     }
 ]

@@ -61,7 +61,12 @@ def show_alunos():
                 
                 result_pesquisa = pesquisar(pesquisar_aluno)
 
-                st.write(result_pesquisa)
-
             if btn_limpar:
                 st.rerun()
+
+        alunos_encontrados = st.session_state.result_pesquisa
+        if not alunos_encontrados:
+            st.info(f"Nenhum aluno encontrado com o nome {pesquisar_aluno}")
+
+        
+        
