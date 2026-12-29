@@ -1,39 +1,39 @@
-# Sistema de Cadastro com Login (Streamlit)
+# Sistema de Cadastro de Alunos com Autenticação
 
-> 🇧🇷 Português · 🇺🇸 [English below](#registration-system-with-login-streamlit)
+[Português](#sistema-de-cadastro-de-alunos-com-autenticação) · [English](#student-registration-system-with-authentication)
 
-Aplicação web em [Streamlit](https://streamlit.io) com **autenticação de usuários** e **cadastro de alunos**: login com email e senha, dashboard do usuário logado, formulário de cadastro, listagem de alunos e edição via modal. O estado da sessão é gerenciado com `st.session_state`.
+Aplicação web desenvolvida com a biblioteca Streamlit, composta por autenticação de usuários e cadastro de alunos. O sistema inclui tela de acesso com e-mail e senha, painel do usuário autenticado, formulário de cadastro, listagem de alunos e edição de registros por meio de janela modal. O estado da sessão é gerenciado pelo recurso `session_state` do Streamlit.
 
-## ▶️ Como executar
+## Execução
 
 ```bash
 pip install streamlit
 streamlit run app.py
 ```
 
-## 🗂️ Estrutura
+## Estrutura
 
-- `app.py` — login, logout, dashboard e navegação em abas
-- `components/` — componentes de interface (cadastro, listagem e modal de edição)
-- `controllers/` — carregamento e persistência de usuários/alunos
+- `app.py` — autenticação, painel principal e navegação
+- `components/` — componentes de interface: cadastro, listagem e edição
+- `controllers/` — carregamento e persistência de dados
 
 ---
 
-# Registration System with Login (Streamlit)
+# Student Registration System with Authentication
 
-> 🇺🇸 English · 🇧🇷 [Português acima](#sistema-de-cadastro-com-login-streamlit)
+[Português](#sistema-de-cadastro-de-alunos-com-autenticação) · [English](#student-registration-system-with-authentication)
 
-[Streamlit](https://streamlit.io) web application with **user authentication** and **student registration**: email/password login, logged-in user dashboard, registration form, student listing and edit modal. Session state is managed with `st.session_state`.
+Web application developed with the Streamlit library, comprising user authentication and student registration. The system includes a sign-in screen with email and password, an authenticated user dashboard, a registration form, a student listing and record editing through a modal window. Session state is managed through Streamlit's `session_state` feature.
 
-## ▶️ How to run
+## Running the application
 
 ```bash
 pip install streamlit
 streamlit run app.py
 ```
 
-## 🗂️ Structure
+## Structure
 
-- `app.py` — login, logout, dashboard and tab navigation
-- `components/` — UI components (registration, listing and edit modal)
-- `controllers/` — user/student loading and persistence
+- `app.py` — authentication, main dashboard and navigation
+- `components/` — interface components: registration, listing and editing
+- `controllers/` — data loading and persistence
